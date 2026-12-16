@@ -6493,28 +6493,42 @@ function renderExistingWordsTable() {
         }
       } catch (e) { console.error(e); }
     });
-    // Internetsiz ham ishlashi uchun muhim ekranlar ma'lumoti oldindan qurilmaga olib qo'yiladi (har 30 daqiqada ko'pi bilan bir marta)
-    function tnWarm() {
+    // Internetsiz ham ishlashi uchun hamma bo'limlar ma'lumoti kirgandan keyin qurilmaga oldindan yuklanadi (30 daqiqada bir marta).
+    // Bo'limlarning o'z yuklovchilari chaqiriladi: ular yashirin bo'limga yozadi, hozirgi ekran o'zgarmaydi.
+    function tnWarm(force) {
       try {
         if (!window.OFFLINE || !CHILD.userId || navigator.onLine === false) return;
         const last = +localStorage.getItem('tn_warm_at') || 0;
-        if (Date.now() - last < 30 * 60000) return;
+        if (!force && Date.now() - last < 30 * 60000) return;
         localStorage.setItem('tn_warm_at', String(Date.now()));
-        const u = CHILD.userId, t0 = getTodayStr(), t1 = addDaysToDate(t0, 1), noop = function() {};
-        const q = function(fn, ...a) { GS().withFailureHandler(noop).withSuccessHandler(noop)[fn](...a); };
-        q('getRoutineDay', u, t0); q('getRoutineDay', u, t1); q('getRoutinePlanView', u, t1); q('getRoutinePlanStatuses', u);
-        const wd = []; for (let i = 0; i < 7; i++) wd.push(addDaysToDate(currentChildWeek, i));
-        q('getSchedules', u, '', currentChildWeek); q('getScheduleLogs', u, wd); q('getScheduleUnlocks', u, wd);
-      } catch (e) {}
+        const cur = NAV.cur, u = CHILD.userId, tom = addDaysToDate(getTodayStr(), 1), steps = [];
+        const add = function(tab, fn) { if (tab !== cur) steps.push(fn); };
+        add('routine', function() { rtOpenChild(); });
+        add('routine', function() { rtChildPane('plan'); });
+        add('routine', function() { rtChildPane('day'); });
+        steps.push(function() { GS().withFailureHandler(function() {}).withSuccessHandler(function() {}).getRoutineDay(u, tom); });
+        add('schedule', function() { setChildCurrentWeek(); });
+        add('wallet', function() { loadChildWalletView(true); });
+        add('stats', function() { loadChildStats(); });
+        add('vocab', function() { switchChildVocabSubTab('newExercise'); });
+        let i = 0;
+        (function next() {
+          if (CHILD.userId !== u) return;           // chiqib ketilgan bo'lsa to'xtaydi
+          if (i >= steps.length) { if (force) window.OFFLINE.toast('✅ Internetsiz ishlashga tayyor'); return; }
+          try { steps[i++](); } catch (e) { console.error(e); }
+          setTimeout(next, 700);
+        })();
+      } catch (e) { console.error(e); }
     }
+    window.tnWarm = tnWarm;
     (function() {
       const orig = afterUsersLoaded;
-      afterUsersLoaded = function() { const r = orig.apply(this, arguments); setTimeout(tnWarm, 2500); return r; };
+      afterUsersLoaded = function() { const r = orig.apply(this, arguments); setTimeout(tnWarm, 1200); return r; };
     })();
     // Chiqishda qurilmadagi ma'lumot nusxalari tozalanadi (umumiy kompyuterda boshqa odam ko'rmasligi uchun)
     (function() {
       const orig = resetToGate;
-      resetToGate = function() { try { if (window.OFFLINE) window.OFFLINE.clearCache(); } catch (e) {} return orig.apply(this, arguments); };
+      resetToGate = function() { try { localStorage.removeItem('tn_warm_at'); if (window.OFFLINE) window.OFFLINE.clearCache(); } catch (e) {} return orig.apply(this, arguments); };
     })();
 
   </script>

@@ -147,7 +147,11 @@
 
   // ---------------------------------------------------------------- o'qish (keshlash)
   function readKey(fn, base, tok) { return fn + '|' + JSON.stringify(base) + '|' + hash(tok); }
+  function localToday() { var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  function localMonday() { var d = new Date(), k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); var p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
   function doRead(fn, args, ok, fail) {
+    if (fn === 'getRoutineDay' && args.length > 2 && (args[1] === '' || args[1] == null)) { args = args.slice(); args[1] = localToday(); }   // "bugun" aniq sana sifatida saqlanadi
+    if (fn === 'getRoutineReview' && args.length > 2 && (args[1] === '' || args[1] == null)) { args = args.slice(); args[1] = localMonday(); }  // "shu hafta" = shu haftaning dushanbasi
     var tok = args.length ? args[args.length - 1] : '', base = args.slice(0, -1), key = readKey(fn, base, tok);
     var netFirst = !!NETFIRST[fn], noCache = !!NOCACHE_READ[fn], nested = NESTED > 0, gen = st.gen;
     ready.then(function () { return noCache ? null : idb.get('cache', key); }).then(function (ent) {
@@ -366,7 +370,7 @@
   // ---------------------------------------------------------------- ko'rinish: holat belgisi va oyna
   var css = '#tnPill{position:fixed;left:12px;bottom:84px;z-index:1900;border:0;border-radius:999px;padding:7px 13px;font:600 13px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;display:none}' +
     '@media(min-width:992px){#tnPill{bottom:16px}}' +
-    '#tnPill.off{background:#fff7ed;color:#9a3412;border:1px solid #fdba74}#tnPill.pend{background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd}#tnPill.bad{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}' +
+    '#tnPill.on{background:rgba(255,255,255,.88);border:1px solid #bbf7d0;padding:3px 7px;font-size:11px;opacity:.75}#tnPill.off{background:#fff7ed;color:#9a3412;border:1px solid #fdba74}#tnPill.pend{background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd}#tnPill.bad{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}' +
     '#tnPanel{position:fixed;left:12px;bottom:130px;z-index:1901;width:min(340px,calc(100vw - 24px));background:#fff;color:#1e293b;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:14px;display:none;font:14px/1.4 "Plus Jakarta Sans",system-ui,sans-serif}' +
     '@media(min-width:992px){#tnPanel{bottom:60px}}' +
     '#tnPanel h6{margin:0 0 8px;font-size:15px}#tnPanel .r{margin:6px 0;color:#475569}#tnPanel button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:9px;padding:7px 11px;margin:4px 6px 0 0;font:600 13px inherit;cursor:pointer}#tnPanel button.p{background:#2563eb;color:#fff;border-color:#2563eb}' +
@@ -383,6 +387,7 @@
     if (st.offline || navigator.onLine === false) { cls = 'off'; txt = '📴 Oflayn' + (st.pending ? ' · ' + st.pending : ''); }
     else if (st.pending || st.flushing) { cls = 'pend'; txt = (st.flushing ? '🔄 Yuborilmoqda' : '⏳ Yuborilmagan') + (st.pending ? ': ' + st.pending : ''); }
     else if (bad) { cls = 'bad'; txt = '⚠️ ' + bad + ' ta rad etildi'; }
+    else { cls = 'on'; txt = '🟢'; }
     pill.className = cls; pill.textContent = txt; pill.style.display = txt ? 'block' : 'none';
     pill.onclick = function () { var p = el('tnPanel'); p.style.display = p.style.display === 'block' ? 'none' : 'block'; render(); };
     var p = document.getElementById('tnPanel');
@@ -394,10 +399,11 @@
         '<div class="r">Oxirgi sinxronlash: <b>' + fmtT(st.lastSync) + '</b></div>' +
         (bad ? '<div class="r" style="color:#b91c1c"><b>Qabul qilinmaganlar:</b><br>' + st.failed.slice(-5).map(function (f) { return '• ' + esc(f.label) + ': ' + esc(f.error); }).join('<br>') + '</div>' : '') +
         '<button class="p" id="tnSyncNow">🔄 Hozir sinxronlash</button>' + (bad ? '<button id="tnClearFail">Tozalash</button>' : '') +
-        (deferred ? '<button id="tnInstallBtn">📲 O‘rnatish</button>' : '') + '<button id="tnUrlBtn">⚙️ Server manzili</button>';
+        '<button id="tnWarmBtn">📥 Oflayn uchun yuklash</button>' + (deferred ? '<button id="tnInstallBtn">📲 O‘rnatish</button>' : '') + '<button id="tnUrlBtn">⚙️ Server manzili</button>';
       var q = function (id, f) { var b = document.getElementById(id); if (b) b.onclick = f; };
       q('tnSyncNow', function () { post({ fn: 'ping' }, 10000).then(function () { toast('🟢 Ulanish bor'); flush(); }, function () { toast('📴 Hozircha internet yo‘q', true); }); });
       q('tnClearFail', function () { st.failed = []; try { LS.removeItem('tn_failed'); } catch (e) {} render(); });
+      q('tnWarmBtn', function () { if (window.tnWarm) { window.tnWarm(true); toast('📥 Ma’lumotlar qurilmaga yuklanmoqda…'); } });
       q('tnInstallBtn', installNow);
       q('tnUrlBtn', function () { var u = window.prompt('Apps Script veb-ilova manzili (…/exec):', LS.getItem(URL_KEY) || ''); if (validUrl(u)) { LS.setItem(URL_KEY, u.trim()); toast('Saqlandi'); } });
     }
@@ -445,5 +451,5 @@
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
 
-  window.OFFLINE = { state: st, flush: flush, clearCache: clearCache, post: post, idb: idb, ready: ready };
+  window.OFFLINE = { toast: toast, state: st, flush: flush, clearCache: clearCache, post: post, idb: idb, ready: ready };
 })();
