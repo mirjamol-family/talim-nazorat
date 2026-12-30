@@ -6224,7 +6224,7 @@ function renderExistingWordsTable() {
     function glBy() { const by = {}; ((GL.data || {}).goals || []).forEach(g => { by[g.id] = g; }); return by; }
     function glHideDone() { try { return localStorage.getItem('tn_gl_hide') === '1'; } catch (e) { return false; } }
     function glToggleHide() { try { localStorage.setItem('tn_gl_hide', glHideDone() ? '0' : '1'); } catch (e) {} glRender(); }
-    function glKidsOf(id, all) { const hide = !all && glHideDone(); return ((GL.data || {}).goals || []).filter(g => (g.parent_id || '') === id && !(hide && g.pct >= 100 && g.id !== GL.sel)); }
+    function glKidsOf(id, all) { const hide = !all && glHideDone(); return ((GL.data || {}).goals || []).filter(g => (g.parent_id || '') === id && !(hide && g.pct >= 100 && g.id !== GL.sel)).sort((a, b) => b.weight - a.weight); }   // og‘irligi kattasi tepada (teng bo‘lsa yaratilish tartibida)
     function glPct(p) { return (Math.round(p * 10) / 10).toString().replace('.0', ''); }
     function glDmy(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; }
     function glBar(p) { return `<div class="gl-bar"><i class="${p >= 100 ? 'done' : ''}" style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`; }
