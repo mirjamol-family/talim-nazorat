@@ -234,6 +234,7 @@
       var val = (a[3] === '' || a[3] == null) ? '' : Number(a[3]);
       var jobs = [updateCache('getRoutineDay', function (ea) { return String(ea[0]) === String(a[0]) && ea[1] === a[2]; }, function (d) {
         (d.items || []).forEach(function (it) { if (it.type === 'goal' && it.id === a[1]) it.value = val; });
+        (d.goal_review || []).forEach(function (e) { if (e.id === a[1]) e.value = val; });
       })];
       jobs.push(updateCache('getGoals', function (ea) { return String(ea[0]) === String(a[0]); }, function (d) {
         if (d.today !== a[2]) throw new Error('mos emas');
@@ -261,11 +262,17 @@
       });
     },
     saveRoutinePriorities: function (a) {       // [userId, date, matnlar[]]
-      var mk = function (old) { return (a[2] || []).map(function (t, i) { var o = (old || []).filter(function (p) { return String(p.pos) === String(i + 1); })[0]; return { pos: i + 1, text: String(t || '').trim(), done: o && o.text === String(t || '').trim() ? !!o.done : false }; }).filter(function (p) { return p.text; }); };
+      var mk = function (old, d) { return (a[2] || []).map(function (t, i) {
+        var obj = t && typeof t === 'object', txt = String(obj ? t.text : t || '').trim(), gid = obj ? String(t.goal_id || '') : '';
+        var o = (old || []).filter(function (p) { return String(p.pos) === String(i + 1); })[0];
+        var r = { pos: i + 1, text: txt, done: o && o.text === txt ? !!o.done : false };
+        var go = gid ? (d.goal_options || []).filter(function (x) { return x.id === gid; })[0] : null;
+        if (go) { r.goal_id = gid; r.goal_path = go.path; } else if (gid && o && o.goal_id === gid) { r.goal_id = gid; r.goal_path = o.goal_path; }
+        return r; }).filter(function (p) { return p.text; }); };
       return updateCache('getRoutineDay', function (ea) { return String(ea[0]) === String(a[0]); }, function (d) {
         var hit = false;
-        if (d.date === a[1]) { d.priorities = mk(d.priorities); hit = true; }
-        if (d.tomorrow && d.tomorrow.date === a[1]) { d.tomorrow.items = mk(d.tomorrow.items); hit = true; }
+        if (d.date === a[1]) { d.priorities = mk(d.priorities, d); hit = true; }
+        if (d.tomorrow && d.tomorrow.date === a[1]) { d.tomorrow.items = mk(d.tomorrow.items, d); hit = true; }
         if (!hit) throw new Error('mos emas');
       });
     },

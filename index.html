@@ -663,6 +663,7 @@
           </div>
           <div class="card" id="rtCheckinCard_child">
             <div class="card-title"><span>🌙 Kechki yakun va ertangi reja</span></div>
+            <div id="rtGoalRev_child"></div>
             <div id="rtCheckin_child"></div>
             <div id="rtTomorrow_child"></div>
           </div>
@@ -5749,6 +5750,29 @@ function renderExistingWordsTable() {
     const RT2 = { edit: {}, tomDirty: {}, rev: {} };
     function rtAlertErr(err) { alert('Xatolik: ' + (err && err.message ? err.message : err)); }
 
+    // 3 ishni maqsadga bog‘lash tanlovi
+    function rtGoalSel(d, cur, cls) {
+      const opts = d.goal_options || [];
+      if (!opts.length && !cur) return '';
+      const has = cur && opts.some(o => o.id === cur.goal_id);
+      return `<select class="form-select form-select-sm ${cls}" style="max-width:48%" title="Qaysi maqsad uchun?"><option value="">🎯 maqsadsiz</option>${cur && cur.goal_id && !has ? `<option value="${escHtml(cur.goal_id)}" selected>${escHtml((cur.goal_path || ['(maqsad)']).join(' › '))}</option>` : ''}${opts.map(o => `<option value="${escHtml(o.id)}" ${cur && cur.goal_id === o.id ? 'selected' : ''}>${escHtml(o.path.join(' › '))} (${Math.round(o.pct)}%)</option>`).join('')}</select>`;
+    }
+    function rtPrioVals(inpSel, goalSel) {
+      const g = document.querySelectorAll(goalSel);
+      return Array.prototype.map.call(document.querySelectorAll(inpSel), function(i, k) { return { text: i.value, goal_id: g[k] ? g[k].value : '' }; });
+    }
+    // Kechki ro‘yxat: bugun maqsadlarga qanday yaqinlashdim
+    function rtRenderGoalRev(name) {
+      const box = rtEl('rtGoalRev', name), d = rtCtx(name).data; if (!box) return;
+      const rv = (d && d.goal_review) || [];
+      if (name !== 'child' || !d || !rv.length) { box.innerHTML = ''; return; }
+      const can = !!d.editable, marked = rv.filter(e => e.value !== '').length;
+      box.innerHTML = `<div class="rt-prio mb-3"><div class="fw-bold mb-1">🎯 Bugun maqsadlarga qanday yaqinlashdim? <span class="rt-chip ${marked === rv.length ? 'ok' : 'info'} ms-1">${marked}/${rv.length}</span></div>
+        <div class="small text-muted mb-2">Har maqsad bo‘yicha bugungi ishingizni belgilang: shu belgi maqsad foiziga qo‘shiladi.</div>` +
+        rv.map(e => `<div class="gl-ti"><div class="gl-ti-b"><div class="gl-ti-t">${escHtml(e.path.join(' › '))}</div>
+          <div class="gl-ti-m">${e.slot ? '🗓️ ' + escHtml(e.slot) + ' · ' : ''}${e.prio ? '⭐ ' + escHtml(e.prio) + ' · ' : ''}${e.target > 1 ? 'Seans ' + glPct(e.sessions) + '/' + e.target + ' · ' : ''}${glPct(e.pct)}%</div>
+          <div class="gl-ti-a">${can ? [['Bajarilmadi', 0], ['Qisman', 50], ['To‘liq', 100]].map(x => { const on = String(e.value) === String(x[1]); return `<button type="button" class="gl-mk m${x[1]} ${on ? 'on' : ''}" onclick="glDayMark('${name}','${e.id}','${on ? '' : x[1]}')">${x[0]}</button>`; }).join('') : (e.value === '' ? '<span class="rt-chip">Belgilanmagan</span>' : `<span class="rt-chip ${e.value >= 100 ? 'ok' : (e.value >= 50 ? 'warn' : 'bad')}">${e.value >= 100 ? 'To‘liq' : (e.value >= 50 ? 'Qisman' : 'Bajarilmadi')}</span>`)}</div></div></div>`).join('') + '</div>';
+    }
     // ---------- tanlangan kun uchun "Eng muhim 3 ish" ----------
     function rtRenderPrio(name) {
       const box = rtEl('rtPrio', name), c = rtCtx(name), d = c.data;
@@ -5764,7 +5788,7 @@ function renderExistingWordsTable() {
         body = `<div class="small text-muted">${staff ? 'Bu kun uchun 3 ish yozilmagan.' : (d.date === d.today ? 'Bugun uchun 3 ish yozilmagan. Hozir yozib qo‘ying — kun yo‘nalishi aniq bo‘ladi.' : 'Bu kun uchun 3 ish yozilmagan.')}</div>`;
       } else {
         body = items.map(function(p) {
-          return `<label class="rt-prio-row ${p.done ? 'done' : ''}"><input type="checkbox" ${p.done ? 'checked' : ''} ${canToggle ? `onchange="rtTogglePrio('${name}',${p.pos},this.checked)"` : 'disabled'}><span class="rt-prio-n">${p.pos}</span><span class="rt-prio-t">${escHtml(p.text)}</span></label>`;
+          return `<label class="rt-prio-row ${p.done ? 'done' : ''}"><input type="checkbox" ${p.done ? 'checked' : ''} ${canToggle ? `onchange="rtTogglePrio('${name}',${p.pos},this.checked)"` : 'disabled'}><span class="rt-prio-n">${p.pos}</span><span class="rt-prio-t">${escHtml(p.text)}${p.goal_path ? ` <span class="rt-chip info">🎯 ${escHtml(p.goal_path.join(' › '))}</span>` : ''}</span></label>`;
         }).join('');
       }
       box.innerHTML = `<div class="rt-prio">
@@ -5787,12 +5811,12 @@ function renderExistingWordsTable() {
       RT2.edit[name] = true;
       const v = [0, 1, 2].map(function(i) { return (d.priorities[i] && d.priorities[i].text) || ''; });
       box.innerHTML = `<div class="rt-prio"><div class="fw-bold mb-2">🎯 Eng muhim 3 ish — ${rtDayLabel(d.date)}</div>
-        ${v.map(function(t, i) { return `<div class="input-group input-group-sm mb-1"><span class="input-group-text">${i + 1}</span><input type="text" class="form-control rt-prio-inp-${name}" maxlength="100" placeholder="${['Eng muhim ish', 'Ikkinchi ish', 'Uchinchi ish'][i]}" value="${escHtml(t)}"></div>`; }).join('')}
+        ${v.map(function(t, i) { return `<div class="input-group input-group-sm mb-1"><span class="input-group-text">${i + 1}</span><input type="text" class="form-control rt-prio-inp-${name}" maxlength="100" placeholder="${['Eng muhim ish', 'Ikkinchi ish', 'Uchinchi ish'][i]}" value="${escHtml(t)}">${rtGoalSel(d, d.priorities[i], 'rt-prio-goal-' + name)}</div>`; }).join('')}
         <div class="d-flex gap-2 mt-2"><button type="button" class="btn btn-sm btn-primary" onclick="rtSavePrio('${name}')">Saqlash</button><button type="button" class="btn btn-sm btn-outline" onclick="rtCancelPrio('${name}')">Bekor</button></div></div>`;
     }
     function rtCancelPrio(name) { RT2.edit[name] = false; rtRenderPrio(name); }
     function rtSavePrio(name) {
-      const c = rtCtx(name), vals = Array.prototype.map.call(document.querySelectorAll('.rt-prio-inp-' + name), function(i) { return i.value; });
+      const c = rtCtx(name), vals = rtPrioVals('.rt-prio-inp-' + name, '.rt-prio-goal-' + name);
       GS().withFailureHandler(rtAlertErr).withSuccessHandler(function(res) {
         if (res && res.success) { RT2.edit[name] = false; rtLoad(name, true); if (name !== 'child') rtMonitorLoad(name, true); }
         else alert('❌ ' + ((res && res.error) || 'Saqlanmadi'));
@@ -5808,13 +5832,13 @@ function renderExistingWordsTable() {
       const v = [0, 1, 2].map(function(i) { return (d.tomorrow.items[i] && d.tomorrow.items[i].text) || ''; });
       box.innerHTML = `<div class="rt-prio mt-3"><div class="fw-bold mb-1">🎯 Ertangi eng muhim 3 ish <span class="small text-muted fw-normal">(${rtDayLabel(d.tomorrow.date)})</span></div>
         <div class="small text-muted mb-2">Ertaga nimalar eng muhim? Ertalab shu ro‘yxat sizni kutadi.</div>
-        ${v.map(function(t, i) { return `<div class="input-group input-group-sm mb-1"><span class="input-group-text">${i + 1}</span><input type="text" class="form-control rt-tom-inp" maxlength="100" placeholder="${['Eng muhim ish', 'Ikkinchi ish', 'Uchinchi ish'][i]}" value="${escHtml(t)}" oninput="RT2.tomDirty.child=true"></div>`; }).join('')}
+        ${v.map(function(t, i) { return `<div class="input-group input-group-sm mb-1"><span class="input-group-text">${i + 1}</span><input type="text" class="form-control rt-tom-inp" maxlength="100" placeholder="${['Eng muhim ish', 'Ikkinchi ish', 'Uchinchi ish'][i]}" value="${escHtml(t)}" oninput="RT2.tomDirty.child=true">${rtGoalSel(d, d.tomorrow.items[i], 'rt-tom-goal').replace('<select ', '<select onchange="RT2.tomDirty.child=true" ')}</div>`; }).join('')}
         <button type="button" class="btn btn-sm btn-primary mt-1" onclick="rtSaveTomorrow()">Ertangi rejani saqlash</button>
         ${d.tomorrow.items.length ? '<span class="small text-success ms-2">✅ Saqlangan</span>' : ''}</div>`;
     }
     function rtSaveTomorrow() {
       const c = rtCtx('child'), d = c.data; if (!d) return;
-      const vals = Array.prototype.map.call(document.querySelectorAll('.rt-tom-inp'), function(i) { return i.value; });
+      const vals = rtPrioVals('.rt-tom-inp', '.rt-tom-goal');
       GS().withFailureHandler(rtAlertErr).withSuccessHandler(function(res) {
         if (res && res.success) { RT2.tomDirty.child = false; rtLoad('child', true); } else alert('❌ ' + ((res && res.error) || 'Saqlanmadi'));
       }).saveRoutinePriorities(c.userId, d.tomorrow.date, vals);
@@ -6022,7 +6046,7 @@ function renderExistingWordsTable() {
         box.innerHTML = html;
       }
       rtRenderCheckin(name);
-      rtRenderPrio(name); rtRenderTomorrow(name);
+      rtRenderPrio(name); rtRenderGoalRev(name); rtRenderTomorrow(name);
       if (staff) rtDetailButtons(name);
     }
 
