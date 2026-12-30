@@ -4922,6 +4922,11 @@ function renderExistingWordsTable() {
           ${card('#fee2e2', '#991b1b', 'Noto‘g‘ri javoblar', st.totalWrong || 0)}
           ${card('#fef3c7', '#92400e', 'Aniqlik', (st.accuracy || 0) + '%')}
         </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          ${card('#dcfce7', '#166534', 'Balli 0 dan yuqori so‘zlar', `${st.positiveCount || 0} ta`)}
+          ${card('#f1f5f9', '#334155', 'Balli 0 bo‘lgan so‘zlar', `${st.zeroCount || 0} ta`)}
+          ${card('#fee2e2', '#991b1b', 'Balli 0 dan kichik so‘zlar', `${(st.negativeCount != null ? st.negativeCount : (st.troubledWords || []).length)} ta`)}
+        </div>
         <table class="data-table" style="margin-bottom:14px;">
           <thead><tr><th>So‘zlar</th><th>Mashq qilingan</th><th>O‘rtacha ball</th><th>To‘g‘ri</th><th>Noto‘g‘ri</th></tr></thead>
           <tbody>
@@ -4931,10 +4936,16 @@ function renderExistingWordsTable() {
         </table>`;
 
       const tw = st.troubledWords || [];
-      html += `<h4 style="margin:10px 0 6px;">Eng ko‘p qiynalayotgan so‘zlar (balli 0 dan kichik)</h4>`;
+      const scrollBox = 'max-height:320px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:10px; padding:6px 10px 6px 28px; -webkit-overflow-scrolling:touch;';
+      html += `<h4 style="margin:10px 0 6px;">Eng ko‘p qiynalayotgan so‘zlar (balli 0 dan kichik) — ${tw.length} ta</h4>`;
       html += tw.length === 0
         ? `<p style="color:var(--success); font-size:0.9rem;">🎉 Hozircha muammoli so‘z yo‘q.</p>`
-        : `<ul style="padding-left:20px; line-height:1.7; font-size:0.9rem;">${tw.slice(0, 20).map(w => `<li><b>${escHtml(w.front)}</b> (${escHtml(w.back)}): <span style="color:var(--danger); font-weight:700;">${w.score} ball</span></li>`).join('')}</ul>`;
+        : `<ul id="vocabTroubledList" style="${scrollBox} line-height:1.7; font-size:0.9rem; margin:0;">${tw.map(w => `<li><b>${escHtml(w.front)}</b> (${escHtml(w.back)}): <span style="color:var(--danger); font-weight:700;">${w.score} ball</span></li>`).join('')}</ul>`;
+      const pw = st.positiveWords || [];
+      html += `<h4 style="margin:14px 0 6px;">Balli 0 dan yuqori so‘zlar — ${st.positiveCount != null ? st.positiveCount : pw.length} ta</h4>`;
+      html += pw.length === 0
+        ? `<p style="color:var(--muted); font-size:0.9rem;">Hozircha balli 0 dan yuqori so‘z yo‘q.</p>`
+        : `<ul id="vocabPositiveList" style="${scrollBox} line-height:1.7; font-size:0.9rem; margin:0;">${pw.map(w => `<li><b>${escHtml(w.front)}</b> (${escHtml(w.back)}): <span style="color:var(--success); font-weight:700;">+${w.score} ball</span></li>`).join('')}</ul>`;
 
       const cats = Object.keys(st.categoryMistakes || {}).sort((a, b) => st.categoryMistakes[b] - st.categoryMistakes[a]).slice(0, 6);
       html += `<h4 style="margin:14px 0 6px;">Eng ko‘p xato qilinadigan toifalar</h4>`;
