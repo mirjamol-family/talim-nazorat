@@ -101,7 +101,7 @@
     claimScheduleLog: 'Dars belgisi', updateScheduleLog: 'Dars holati', markRoutineBlock: 'Kun tartibi belgisi', saveRoutineCheckin: 'Kun yakuni',
     saveRoutinePlan: 'Mening rejam', resetRoutineDatePlan: 'Sana rejasini qaytarish', saveRoutinePriorities: 'Ertangi 3 ish', toggleRoutinePriority: '3 ish belgisi',
     saveRoutineReview: 'Haftalik sarhisob', setRoutineException: 'Istisno kun', removeRoutineException: 'Istisno kunni olib tashlash', approveRoutineBlock: 'Tasdiq',
-    decideRoutinePlan: 'Reja qarori', setScheduleUnlocks: 'Ruxsat belgisi', logFocusSession: 'Fokus sessiya', logVocabExercise: 'Lug‘at mashqi', logoutRoleSession: 'Chiqish'
+    decideRoutinePlan: 'Reja qarori', setScheduleUnlocks: 'Ruxsat belgisi', logFocusSession: 'Fokus sessiya', logVocabExercise: 'Lug‘at mashqi', markGoalSession: 'Maqsad belgisi', logoutRoleSession: 'Chiqish'
   };
   var QUEUE_OK = {};  Object.keys(LABELS).forEach(function (k) { QUEUE_OK[k] = true; });
   var NETFIRST = { getAIAnalysisAndRecommendations: 1, getVocabAIAnalysis: 1, getMnemonicStoryForChild: 1, getChildGrowthMotivation: 1, getChildVocabSessionWords: 1 };
@@ -214,6 +214,28 @@
       return updateCache('getRoutineDay', function (ea) { return String(ea[0]) === String(a[0]) && ea[1] === a[2]; }, function (d) {
         (d.items || []).forEach(function (it) { if (it.type === 'block' && it.id === a[1]) { it.status = a[3]; it.reason = a[4] || ''; it.note = a[5] || ''; it.by = 'child'; it.approved = false; } });
       });
+    },
+    markGoalSession: function (a) {             // [owner, goalId, date, value, note]
+      var val = (a[3] === '' || a[3] == null) ? '' : Number(a[3]);
+      var jobs = [updateCache('getRoutineDay', function (ea) { return String(ea[0]) === String(a[0]) && ea[1] === a[2]; }, function (d) {
+        (d.items || []).forEach(function (it) { if (it.type === 'goal' && it.id === a[1]) it.value = val; });
+      })];
+      jobs.push(updateCache('getGoals', function (ea) { return String(ea[0]) === String(a[0]); }, function (d) {
+        if (d.today !== a[2]) throw new Error('mos emas');
+        var item = (d.today_items || []).filter(function (i) { return i.id === a[1]; })[0];
+        var g = (d.goals || []).filter(function (x) { return x.id === a[1]; })[0];
+        if (!item || !g) throw new Error('mos emas');
+        var part = function (v) { return v === '' ? 0 : (v >= 100 ? 1 : (v >= 50 ? 0.5 : 0)); };
+        g.sessions = Math.max(0, g.sessions - part(item.value) + part(val)); item.value = val;
+        var by = {}, kids = {}; d.goals.forEach(function (x) { by[x.id] = x; kids[x.id] = []; });
+        d.goals.forEach(function (x) { if (x.parent_id && by[x.parent_id]) kids[x.parent_id].push(x); });
+        var calc = function (x, n) {
+          if (kids[x.id].length && n < 12) { var sw = 0, sp = 0; kids[x.id].forEach(function (k) { sw += k.weight; sp += k.weight * calc(k, n + 1); }); x.pct = Math.round((sw ? sp / sw : 0) * 10) / 10; return x.pct; }
+          x.pct = Math.round((x.done_manual ? 100 : Math.min(100, x.sessions * 100 / x.target)) * 10) / 10; return x.pct;
+        };
+        d.goals.forEach(function (x) { if (!x.parent_id || !by[x.parent_id]) calc(x, 0); });
+      }));
+      return Promise.all(jobs).then(function (r) { return r.reduce(function (s, x) { return s + x; }, 0); });
     },
     saveRoutineCheckin: function (a) {          // [userId, date, mood, note]
       return updateCache('getRoutineDay', function (ea) { return String(ea[0]) === String(a[0]) && ea[1] === a[1]; }, function (d) { d.checkin = { mood: a[2], note: a[3] || '' }; });
