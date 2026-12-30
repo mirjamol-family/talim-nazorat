@@ -404,6 +404,7 @@
     .gl-md { background:#fff; border-radius:16px; max-width:540px; width:100%; padding:16px; margin:auto; }
     .gl-sl { border:1px solid #e2e8f0; border-radius:12px; padding:10px; margin-bottom:8px; }
     .gl-days { display:flex; gap:4px; flex-wrap:wrap; } .gl-days button { border:1px solid #cbd5e1; background:#fff; border-radius:8px; padding:4px 9px; font-size:.8rem; font-weight:700; cursor:pointer; } .gl-days button.on { background:#2563eb; border-color:#2563eb; color:#fff; }
+    .gl-emo { display:flex; flex-wrap:wrap; gap:4px; } .gl-emo button { border:1px solid #e2e8f0; background:#fff; border-radius:8px; font-size:1.15rem; padding:2px 7px; cursor:pointer; } .gl-emo button:hover { background:#dbeafe; }
     @media (max-width: 899px) { .gl-split { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -6197,7 +6198,9 @@ function renderExistingWordsTable() {
     function glOwnerChange(v) { GL.owner = v; GL.data = null; GL.sel = ''; GL.exp = {}; glLoad(); }
     function glSetMode(m) { GL.mode = m; try { localStorage.setItem('tn_gl_mode', m); } catch (e) {} GL.sel = GL.sel; glRender(); }
     function glBy() { const by = {}; ((GL.data || {}).goals || []).forEach(g => { by[g.id] = g; }); return by; }
-    function glKidsOf(id) { return ((GL.data || {}).goals || []).filter(g => (g.parent_id || '') === id); }
+    function glHideDone() { try { return localStorage.getItem('tn_gl_hide') === '1'; } catch (e) { return false; } }
+    function glToggleHide() { try { localStorage.setItem('tn_gl_hide', glHideDone() ? '0' : '1'); } catch (e) {} glRender(); }
+    function glKidsOf(id, all) { const hide = !all && glHideDone(); return ((GL.data || {}).goals || []).filter(g => (g.parent_id || '') === id && !(hide && g.pct >= 100 && g.id !== GL.sel)); }
     function glPct(p) { return (Math.round(p * 10) / 10).toString().replace('.0', ''); }
     function glDmy(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; }
     function glBar(p) { return `<div class="gl-bar"><i class="${p >= 100 ? 'done' : ''}" style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`; }
@@ -6212,6 +6215,7 @@ function renderExistingWordsTable() {
       h += '<div class="gl-top">';
       if (GL.where !== 'child') h += `<select class="form-select form-select-sm gl-owner" onchange="glOwnerChange(this.value)">${GL.owners.map(o => `<option value="${escHtml(o.id)}" ${o.id === GL.owner ? 'selected' : ''}>${escHtml(o.name)}${o.access === 'view' ? '' : ''}</option>`).join('')}</select>`;
       h += `<div class="gl-modes"><button type="button" class="${GL.mode === 'auto' ? 'on' : ''}" onclick="glSetMode('auto')" title="Ekranga qarab tanlanadi">Avto</button><button type="button" class="${GL.mode === 'tree' ? 'on' : ''}" onclick="glSetMode('tree')">🌳 Daraxt</button><button type="button" class="${GL.mode === 'cards' ? 'on' : ''}" onclick="glSetMode('cards')">🗂️ Kartochka</button></div>`;
+      h += `<button type="button" class="btn btn-sm ${glHideDone() ? 'btn-secondary' : 'btn-outline'}" onclick="glToggleHide()" title="Erishilgan (100%) maqsadlarni ro‘yxatdan yashirish. Foizga ta’sir qilmaydi">${glHideDone() ? '👁 Bajarilganlarni ko‘rsatish' : '✅ Bajarilganlarni yashirish'}</button>`;
       if (edit) h += '<button type="button" class="btn btn-sm btn-primary ms-auto" onclick="glGoalForm(\'\',\'\')">＋ Yangi maqsad</button>';
       else h += '<span class="rt-chip info ms-auto">👁 Ko‘rish va izoh yozish</span>';
       h += '</div>';
@@ -6335,7 +6339,8 @@ function renderExistingWordsTable() {
       glModal(`<h5 class="mb-3">${cur ? '✏️ Maqsadni tahrirlash' : '🎯 Yangi maqsad'}</h5>
         <label class="form-label small fw-bold">Nomi</label><input type="text" id="glfT" class="form-control mb-2" maxlength="80" value="${escHtml(g.title)}" placeholder="Masalan: C++">
         <div class="row g-2 mb-2"><div class="col-8"><label class="form-label small fw-bold">Yuqori maqsad</label><select id="glfP" class="form-select"><option value="">— (asosiy maqsad)</option>${opts.join('')}</select></div>
-        <div class="col-4"><label class="form-label small fw-bold">Belgi</label><input type="text" id="glfI" class="form-control" maxlength="4" value="${escHtml(g.icon)}" placeholder="💻"></div></div>
+        <div class="col-4"><label class="form-label small fw-bold">Belgi</label><input type="text" id="glfI" class="form-control" maxlength="4" value="${escHtml(g.icon)}" placeholder="Tanlang"></div></div>
+        <div class="gl-emo mb-2">${['💼', '💻', '📚', '🎓', '🕌', '💪', '👨‍👩‍👧', '🏠', '💰', '🎯', '🌱', '✈️', '🛠️', '🎨', '❤️', '⭐'].map(e => `<button type="button" onclick="document.getElementById('glfI').value='${e}'">${e}</button>`).join('')}</div>
         <div class="row g-2 mb-2"><div class="col-6"><label class="form-label small fw-bold">Og‘irligi</label><select id="glfW" class="form-select">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${n === g.weight ? 'selected' : ''}>${GL_WEIGHTS[n]}</option>`).join('')}</select></div>
         <div class="col-6"><label class="form-label small fw-bold">Kerakli seanslar</label><input type="number" id="glfS" class="form-control" min="1" max="60" value="${g.target}"></div></div>
         <div class="gl-hint mb-2">Og‘irlik: yuqori maqsad foizini hisoblashda bu maqsad qancha hissa qo‘shishi. Kerakli seanslar: maqsad necha mashg‘ulotda (necha kunda) tugaydi. Faqat ichki maqsadi yo‘q maqsadga ta’sir qiladi.</div>
