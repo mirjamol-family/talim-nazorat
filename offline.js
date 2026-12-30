@@ -101,7 +101,7 @@
     claimScheduleLog: 'Dars belgisi', updateScheduleLog: 'Dars holati', markRoutineBlock: 'Kun tartibi belgisi', saveRoutineCheckin: 'Kun yakuni',
     saveRoutinePlan: 'Mening rejam', resetRoutineDatePlan: 'Sana rejasini qaytarish', saveRoutinePriorities: 'Ertangi 3 ish', toggleRoutinePriority: '3 ish belgisi',
     saveRoutineReview: 'Haftalik sarhisob', setRoutineException: 'Istisno kun', removeRoutineException: 'Istisno kunni olib tashlash', approveRoutineBlock: 'Tasdiq',
-    decideRoutinePlan: 'Reja qarori', setScheduleUnlocks: 'Ruxsat belgisi', logFocusSession: 'Fokus sessiya', logVocabExercise: 'Lug‘at mashqi', markGoalSession: 'Maqsad belgisi', logoutRoleSession: 'Chiqish'
+    decideRoutinePlan: 'Reja qarori', setScheduleUnlocks: 'Ruxsat belgisi', logFocusSession: 'Fokus sessiya', logVocabExercise: 'Lug‘at mashqi', markGoalSession: 'Maqsad belgisi', saveNote: 'Eslatma', deleteNote: 'Eslatmani o‘chirish', logoutRoleSession: 'Chiqish'
   };
   var QUEUE_OK = {};  Object.keys(LABELS).forEach(function (k) { QUEUE_OK[k] = true; });
   var NETFIRST = { getAIAnalysisAndRecommendations: 1, getVocabAIAnalysis: 1, getMnemonicStoryForChild: 1, getChildGrowthMotivation: 1, getChildVocabSessionWords: 1 };
@@ -213,6 +213,21 @@
     markRoutineBlock: function (a) {            // [userId, blockId, date, status, reason, note]
       return updateCache('getRoutineDay', function (ea) { return String(ea[0]) === String(a[0]) && ea[1] === a[2]; }, function (d) {
         (d.items || []).forEach(function (it) { if (it.type === 'block' && it.id === a[1]) { it.status = a[3]; it.reason = a[4] || ''; it.note = a[5] || ''; it.by = 'child'; it.approved = false; } });
+      });
+    },
+    saveNote: function (a) {                    // [owner, note]
+      return updateCache('getNotes', function (ea) { return String(ea[0]) === String(a[0]); }, function (d) {
+        var n = a[1] || {}, list = d.notes || (d.notes = []), cur = list.filter(function (x) { return x.id === n.id; })[0];
+        if (!cur) { cur = { id: n.id }; list.push(cur); }
+        cur.title = String(n.title || '').slice(0, 120); cur.kind = n.kind === 'list' ? 'list' : 'text';
+        cur.body = cur.kind === 'list' ? '' : String(n.body || ''); cur.items = cur.kind === 'list' ? (n.items || []) : [];
+        cur.pinned = !!n.pinned; cur.updated = Date.now();
+        list.sort(function (x, y) { return (y.pinned ? 1 : 0) - (x.pinned ? 1 : 0) || y.updated - x.updated; });
+      });
+    },
+    deleteNote: function (a) {                  // [owner, noteId]
+      return updateCache('getNotes', function (ea) { return String(ea[0]) === String(a[0]); }, function (d) {
+        d.notes = (d.notes || []).filter(function (x) { return x.id !== a[1]; });
       });
     },
     markGoalSession: function (a) {             // [owner, goalId, date, value, note]
