@@ -358,6 +358,53 @@
     .rt-bar24 { position:relative; height:26px; background:#f1f5f9; border-radius:8px; overflow:hidden; border:1px solid var(--border); }
     .rt-bar24 i { position:absolute; top:0; bottom:0; background:var(--zc); opacity:.85; border-right:1px solid #fff; }
     .rt-ticks { display:flex; justify-content:space-between; font-size:.64rem; color:var(--muted); margin-top:2px; }
+  
+    /* ---------- Mening maqsadlarim ---------- */
+    .hm-goals { background:#ede9fe; color:#5b21b6; } .hm-goals i { color:#7c3aed; }
+    .gl-top { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:12px; }
+    .gl-owner { max-width:260px; }
+    .gl-modes { display:inline-flex; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden; background:#fff; }
+    .gl-modes button { border:0; background:transparent; padding:5px 10px; font-size:.8rem; font-weight:700; color:#475569; cursor:pointer; }
+    .gl-modes button.on { background:#2563eb; color:#fff; }
+    .gl-empty { padding:28px 14px; text-align:center; color:#64748b; background:#f8fafc; border-radius:14px; }
+    .gl-bar { height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden; margin:3px 0; }
+    .gl-bar i { display:block; height:100%; background:#2563eb; border-radius:3px; transition:width .3s; } .gl-bar i.done { background:#16a34a; }
+    .gl-split { display:grid; grid-template-columns:minmax(260px,340px) 1fr; gap:16px; align-items:start; }
+    .gl-tree { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:8px; max-height:75vh; overflow:auto; }
+    .gl-row { display:flex; align-items:center; gap:6px; padding:7px 8px; border-radius:8px; cursor:pointer; font-size:.9rem; }
+    .gl-row:hover { background:#f1f5f9; } .gl-row.sel { background:#dbeafe; font-weight:700; }
+    .gl-caret { width:16px; text-align:center; color:#64748b; flex:none; } .gl-ic { flex:none; }
+    .gl-rt { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .gl-rp { font-weight:800; font-size:.85rem; flex:none; }
+    .gl-w { font-size:.68rem; font-weight:800; background:#fef3c7; color:#92400e; border-radius:999px; padding:1px 6px; }
+    .gl-detail { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:14px; }
+    .gl-crumb { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; } .gl-crumb-t { font-size:.78rem; color:#64748b; }
+    .gl-dh { display:flex; align-items:baseline; justify-content:space-between; gap:10px; } .gl-dtitle { font-size:1.25rem; font-weight:800; }
+    .gl-dpct { font-size:1.6rem; font-weight:900; color:#2563eb; } .gl-dpct.done { color:#16a34a; }
+    .gl-meta { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .gl-note { font-size:.85rem; color:#475569; background:#f8fafc; border-radius:8px; padding:8px 10px; margin-bottom:8px; }
+    .gl-acts { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+    .gl-sec { font-weight:800; font-size:.85rem; color:#334155; margin:14px 0 6px; } .gl-hint { font-size:.78rem; color:#64748b; }
+    .gl-kids { display:flex; flex-direction:column; gap:6px; }
+    .gl-kid { display:flex; align-items:center; gap:10px; border:1px solid #e2e8f0; border-radius:12px; padding:9px 11px; cursor:pointer; } .gl-kid:hover { background:#f8fafc; }
+    .gl-kid-b { flex:1; min-width:0; } .gl-kid-t { font-weight:700; font-size:.92rem; } .gl-kid-s { font-size:.74rem; color:#64748b; }
+    .gl-slot { border:1px dashed #cbd5e1; border-radius:10px; padding:7px 10px; margin-bottom:5px; font-size:.88rem; }
+    .gl-cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .gl-card { text-align:left; background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:12px; cursor:pointer; }
+    .gl-card:active { transform:scale(.98); } .gl-card-ic { font-size:1.7rem; line-height:1; } .gl-card-t { font-weight:800; margin-top:6px; } .gl-card-s { font-size:.74rem; color:#64748b; margin-bottom:4px; } .gl-card-p { font-weight:800; text-align:right; font-size:.85rem; }
+    .gl-today { background:#faf5ff; border:1px solid #e9d5ff; border-radius:14px; padding:10px 12px; margin-bottom:12px; }
+    .gl-today-h { font-weight:800; margin-bottom:6px; }
+    .gl-ti { display:flex; gap:10px; padding:8px 0; border-top:1px solid #f3e8ff; } .gl-ti:first-of-type { border-top:0; }
+    .gl-ti-time { font-weight:800; font-size:.85rem; min-width:46px; } .gl-ti-time span { display:block; font-weight:600; color:#94a3b8; font-size:.72rem; }
+    .gl-ti-b { flex:1; min-width:0; } .gl-ti-t { font-weight:700; cursor:pointer; } .gl-ti-m { font-size:.74rem; color:#64748b; margin-bottom:4px; }
+    .gl-ti-a { display:flex; flex-wrap:wrap; gap:6px; }
+    .gl-mk { border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:5px 12px; font-size:.8rem; font-weight:700; cursor:pointer; color:#334155; }
+    .gl-mk.m100.on { background:#16a34a; border-color:#16a34a; color:#fff; } .gl-mk.m50.on { background:#f59e0b; border-color:#f59e0b; color:#fff; } .gl-mk.m0.on { background:#dc2626; border-color:#dc2626; color:#fff; }
+    .gl-cm { background:#f8fafc; border-radius:10px; padding:8px 10px; margin-bottom:6px; font-size:.88rem; } .gl-cmform { display:flex; gap:6px; margin-top:6px; }
+    .gl-x { border:0; background:transparent; color:#94a3b8; cursor:pointer; font-size:.9rem; } .gl-x:hover { color:#dc2626; }
+    .gl-ov { position:fixed; inset:0; background:rgba(15,23,42,.5); z-index:2000; display:flex; justify-content:center; overflow:auto; padding:14px; }
+    .gl-md { background:#fff; border-radius:16px; max-width:540px; width:100%; padding:16px; margin:auto; }
+    .gl-sl { border:1px solid #e2e8f0; border-radius:12px; padding:10px; margin-bottom:8px; }
+    .gl-days { display:flex; gap:4px; flex-wrap:wrap; } .gl-days button { border:1px solid #cbd5e1; background:#fff; border-radius:8px; padding:4px 9px; font-size:.8rem; font-weight:700; cursor:pointer; } .gl-days button.on { background:#2563eb; border-color:#2563eb; color:#fff; }
+    @media (max-width: 899px) { .gl-split { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -390,6 +437,7 @@
     <!-- Farzandlar menyusi -->
     <div class="sidebar-nav" id="sideNavChild">
       <button class="side-link active" data-tab="tasks" onclick="switchChildSubTab('tasks')"><i class="bi bi-check2-square"></i> Vazifalar</button>
+      <button class="side-link" data-tab="goals" onclick="switchChildSubTab('goals')"><i class="bi bi-bullseye"></i> Mening maqsadlarim</button>
       <button class="side-link" data-tab="routine" onclick="switchChildSubTab('routine')"><i class="bi bi-alarm"></i> Kun tartibi</button>
       <button class="side-link" data-tab="schedule" onclick="switchChildSubTab('schedule')"><i class="bi bi-calendar3"></i> Dars Jadvali</button>
       <button class="side-link" data-tab="vocab" onclick="switchChildSubTab('vocab')"><i class="bi bi-book"></i> Lug‘at</button>
@@ -402,6 +450,7 @@
       <button class="side-link active" data-tab="projects" onclick="switchTutorSubTab('projects')"><i class="bi bi-rocket-takeoff"></i> Loyiha Bo‘limi</button>
       <button class="side-link" data-tab="tasks" onclick="switchTutorSubTab('tasks')"><i class="bi bi-check2-circle"></i> Vazifalar Nazorati</button>
       <button class="side-link" data-tab="routine" onclick="switchTutorSubTab('routine')"><i class="bi bi-alarm"></i> Kun tartibi nazorati</button>
+      <button class="side-link" data-tab="goals" onclick="switchTutorSubTab('goals')"><i class="bi bi-bullseye"></i> Maqsadlar</button>
       <button class="side-link" data-tab="schedule" onclick="switchTutorSubTab('schedule')"><i class="bi bi-journal-text"></i> Dars Jadvali</button>
       <button class="side-link" data-tab="vocab" onclick="switchTutorSubTab('vocab')"><i class="bi bi-book"></i> Lug‘at</button>
       <button class="side-link" data-tab="wallet" onclick="switchTutorSubTab('wallet')"><i class="bi bi-wallet2"></i> Hamyon</button>
@@ -415,6 +464,7 @@
       <button class="side-link" data-tab="schedule" onclick="switchAdminSubTab('schedule')"><i class="bi bi-calendar-plus"></i> Dars Jadvali</button>
       <button class="side-link" data-tab="tasks" onclick="switchAdminSubTab('tasks')"><i class="bi bi-plus-circle"></i> Vazifalar</button>
       <button class="side-link" data-tab="routine" onclick="switchAdminSubTab('routine')"><i class="bi bi-alarm"></i> Kun tartibi</button>
+      <button class="side-link" data-tab="goals" onclick="switchAdminSubTab('goals')"><i class="bi bi-bullseye"></i> Maqsadlar</button>
       <button class="side-link" data-tab="vocab" onclick="switchAdminSubTab('vocab')"><i class="bi bi-book"></i> Lug‘at</button>
       <button class="side-link" data-tab="wallet" onclick="switchAdminSubTab('wallet')"><i class="bi bi-cash-coin"></i> Hamyon</button>
       <button class="side-link" data-tab="ai" onclick="switchAdminSubTab('ai')"><i class="bi bi-stars"></i> AI Xulosa</button>
@@ -509,6 +559,7 @@
 
         <div class="sub-tabs d-none">
           <button class="sub-tab active" onclick="switchChildSubTab('tasks')">📋 Vazifalar</button>
+          <button class="sub-tab" onclick="switchChildSubTab('goals')">🎯 Mening maqsadlarim</button>
           <button class="sub-tab" onclick="switchChildSubTab('routine')">⏰ Kun tartibi</button>
           <button class="sub-tab" onclick="switchChildSubTab('schedule')">📅 Dars Jadvali</button>
           <button class="sub-tab" onclick="switchChildSubTab('vocab')">📖 Lug‘at</button>
@@ -521,6 +572,7 @@
         <div class="hm-hello">Salom, <b id="hmName"></b> 👋</div>
         <div class="hm-grid">
           <button type="button" class="hm-tile hm-wide hm-tasks" onclick="switchChildSubTab('tasks')"><span>Vazifalar<small>Bugungi vazifalar va ballar</small></span><i class="bi bi-check2-square"></i></button>
+          <button type="button" class="hm-tile hm-wide hm-goals" onclick="switchChildSubTab('goals')"><span>Maqsadlarim<small>Maqsad daraxti va bugungi seanslar</small></span><i class="bi bi-bullseye"></i></button>
           <button type="button" class="hm-tile hm-routine" onclick="switchChildSubTab('routine')"><span>Tartib<small>Kun tartibi</small></span><i class="bi bi-alarm"></i></button>
           <button type="button" class="hm-tile hm-schedule" onclick="switchChildSubTab('schedule')"><span>Jadval<small>Dars jadvali</small></span><i class="bi bi-calendar3"></i></button>
           <button type="button" class="hm-tile hm-vocab" onclick="switchChildSubTab('vocab')"><span>Lug‘at<small>So‘zlarni takrorlash</small></span><i class="bi bi-book"></i></button>
@@ -564,6 +616,9 @@
           <div id="childScheduleContainer">Yuklanmoqda...</div>
         </div>
       </div>
+
+      <!-- Child: Mening maqsadlarim -->
+      <div id="childTabGoals" class="hidden"><div id="glRoot_child"></div></div>
 
       <!-- Child: Kun tartibi -->
       <div id="childTabRoutine" class="hidden">
@@ -753,6 +808,7 @@
         <button class="sub-tab active" onclick="switchTutorSubTab('projects')">🚀 Loyiha Bo'limi</button>
         <button class="sub-tab" onclick="switchTutorSubTab('tasks')">✅ Vazifalar Nazorati</button>
         <button class="sub-tab" onclick="switchTutorSubTab('routine')">⏰ Kun tartibi nazorati</button>
+        <button class="sub-tab" onclick="switchTutorSubTab('goals')">🎯 Maqsadlar</button>
         <button class="sub-tab" onclick="switchTutorSubTab('schedule')">📖 Dars Jadvali & Uy Ishi</button>
         <button class="sub-tab" onclick="switchTutorSubTab('vocab')">📖 Lug‘at</button>
         <button class="sub-tab" onclick="switchTutorSubTab('wallet')">💰 Hamyon</button>
@@ -901,6 +957,8 @@
           <div id="tutorVocabAiOutput" class="ai-box" style="margin-top: 14px;">AI xulosasi...</div>
         </div>
       </div>
+      <!-- Tutor: Maqsadlar -->
+      <div id="tutorTabGoals" class="hidden"><div id="glRoot_tutor"></div></div>
       <!-- Tutor: Kun tartibi nazorati -->
       <div id="tutorTabRoutine" class="hidden">
         <div id="rtMonitorRoot_tutor"></div>
@@ -967,6 +1025,7 @@
         <button class="sub-tab active" onclick="switchAdminSubTab('users')">👥 Foydalanuvchilar</button>
         <button class="sub-tab" onclick="switchAdminSubTab('subjects')">📚 Fanlar</button>
         <button class="sub-tab" onclick="switchAdminSubTab('routine')">⏰ Kun tartibi</button>
+        <button class="sub-tab" onclick="switchAdminSubTab('goals')">🎯 Maqsadlar</button>
         <button class="sub-tab" onclick="switchAdminSubTab('schedule')">🗓️ Dars Jadvali Kiritish</button>
         <button class="sub-tab" onclick="switchAdminSubTab('tasks')">➕ Vazifalar</button>
         <button class="sub-tab" onclick="switchAdminSubTab('vocab')">📖 Lug‘at</button>
@@ -1330,6 +1389,8 @@
           </form>
         </div>
       </div>
+      <!-- Admin: Maqsadlar -->
+      <div id="adminTabGoals" class="hidden"><div id="glRoot_admin"></div></div>
       <!-- Admin: Kun tartibi (shablon muharriri va nazorat) -->
       <div id="adminTabRoutine" class="hidden">
         <div id="rtMonitorRoot_admin"></div>
@@ -1693,7 +1754,7 @@ function switchMainRole(role) {
 
     // Farzand bo'limlari: tarix (Ortga), bosh ekran (Asosiy) va yuqori panel
     const NAV = { cur: 'tasks', stack: [] };
-    const CHILD_TAB_TITLES = { home: 'Asosiy', tasks: 'Vazifalar', routine: 'Tartib', schedule: 'Jadval', vocab: 'Lug‘at', wallet: 'Hamyon', stats: 'Statistika' };
+    const CHILD_TAB_TITLES = { home: 'Asosiy', tasks: 'Vazifalar', goals: 'Maqsadlarim', routine: 'Tartib', schedule: 'Jadval', vocab: 'Lug‘at', wallet: 'Hamyon', stats: 'Statistika' };
     function switchChildSubTab(tab, fromBack) {
       if (!CHILD_TAB_TITLES[tab]) tab = 'tasks';
       if (tab !== NAV.cur && !fromBack) { NAV.stack.push(NAV.cur); if (NAV.stack.length > 30) NAV.stack.shift(); }
@@ -1726,7 +1787,7 @@ function switchMainRole(role) {
     }
 
     function switchChildSubTabCore(tab) {
-      ['home', 'tasks', 'routine', 'schedule', 'vocab', 'wallet', 'stats'].forEach(t => {
+      ['home', 'tasks', 'goals', 'routine', 'schedule', 'vocab', 'wallet', 'stats'].forEach(t => {
         const el = document.getElementById('childTab' + t.charAt(0).toUpperCase() + t.slice(1));
         if (el) el.classList.toggle('hidden', t !== tab);
       });
@@ -1734,6 +1795,7 @@ function switchMainRole(role) {
         b.classList.toggle('active', b.getAttribute('data-tab') === tab);
       });
       if (tab === 'routine') rtOpenChild();
+      if (tab === 'goals') glOpen('child');
       if (tab === 'schedule') setChildCurrentWeek();
       if (tab === 'wallet') loadChildWalletView();
       if (tab === 'stats') loadChildStats();
@@ -1741,7 +1803,7 @@ function switchMainRole(role) {
     }
 
     function switchTutorSubTab(tab) {
-      ['projects', 'tasks', 'routine', 'schedule', 'vocab', 'wallet', 'stats'].forEach(t => {
+      ['projects', 'tasks', 'routine', 'goals', 'schedule', 'vocab', 'wallet', 'stats'].forEach(t => {
         document.querySelectorAll(`#sectionTutor .sub-tab[onclick*="${t}"]`).forEach(btn => btn.classList.toggle('active', t === tab));
         const el = document.getElementById('tutorTab' + t.charAt(0).toUpperCase() + t.slice(1));
         if (el) el.classList.toggle('hidden', t !== tab);
@@ -1750,6 +1812,7 @@ function switchMainRole(role) {
       if (tab === 'projects') loadAssignedTasksPreview();
       if (tab === 'tasks') { loadTutorDaysButtons(); loadTutorTaskVerification(); }
       if (tab === 'routine') rtMonitorInit('tutor');
+      if (tab === 'goals') glOpen('tutor');
       if (tab === 'schedule') renderTutorScheduleWeekView();
       if (tab === 'wallet') loadTutorWalletView();
       if (tab === 'stats') loadTutorStats();
@@ -1764,7 +1827,7 @@ function switchMainRole(role) {
     }
 
     function switchAdminSubTab(tab) {
-      ['users', 'subjects', 'schedule', 'tasks', 'routine', 'vocab', 'wallet', 'ai', 'settings'].forEach(t => {
+      ['users', 'subjects', 'schedule', 'tasks', 'routine', 'goals', 'vocab', 'wallet', 'ai', 'settings'].forEach(t => {
         document.querySelectorAll(`#sectionAdmin .sub-tab[onclick*="${t}"]`).forEach(btn => btn.classList.toggle('active', t === tab));
         const el = document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1));
         if (el) el.classList.toggle('hidden', t !== tab);
@@ -1772,6 +1835,7 @@ function switchMainRole(role) {
       document.querySelectorAll('#sideNavAdmin .side-link').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
       if (tab === 'ai') fetchAIAnalysis();
       if (tab === 'routine') rtMonitorInit('admin');
+      if (tab === 'goals') glOpen('admin');
       if (tab === 'schedule') initAdminScheduleWeek();
       if (tab === 'vocab') switchAdminVocabSubTab('new');
       if (tab === 'wallet') loadAdminWalletView();
@@ -2210,6 +2274,7 @@ function switchMainRole(role) {
                 <th>Qatnashuvchilar</th>
                 <th>Holati (Faol / Nofaol)</th>
                 <th style="text-align:center;">Birinchi ko‘rsatish (Asosiy)</th>
+                <th style="text-align:center;">O‘chirish</th>
               </tr>
             </thead>
             <tbody>
@@ -2250,6 +2315,7 @@ function switchMainRole(role) {
             <td>${escHtml(memberNames)}</td>
             <td>${toggleSwitch}</td>
             <td style="text-align:center;">${starBtn}</td>
+            <td style="text-align:center;"><button type="button" class="btn btn-sm btn-outline-danger proj-del-btn" title="Loyihani o‘chirish" onclick="handleDeleteProject('${p.id}')">🗑️</button></td>
           </tr>
         `;
       });
@@ -2274,6 +2340,30 @@ function switchMainRole(role) {
           refreshProjectsStateTable();
         }
       }).updateProjectState(projectId, 'toggle_active', makeActive);
+    }
+
+    function handleDeleteProject(projectId) {
+      const p = appProjects.find(x => String(x.id) === String(projectId));
+      const name = p ? p.title : 'loyiha';
+      GS().withSuccessHandler(function(info) {
+        if (!info || !info.success) { alert("Xatolik: " + (info && info.error ? info.error : "Ma'lumot olinmadi")); return; }
+        if (info.blocked) { alert("“" + name + "” o‘chirilmaydi.\n\n" + info.blocked); return; }
+        const u = info.usage || {};
+        let msg = "“" + name + "” loyihasi o‘chiriladi.\n\nBog‘liq ma‘lumotlar ham o‘chadi:\n• Qatnashuvchilar: " + (u.members || 0) +
+          "\n• Biriktirilgan vazifa kunlari: " + (u.assignments || 0) + "\n• Natija yozuvlari: " + (u.logs || 0) + "\n• Hamyon qoidalari: " + (u.rules || 0) +
+          "\n\nBuni qaytarib bo‘lmaydi. Davom etasizmi?";
+        if (!confirm(msg)) return;
+        GS().withSuccessHandler(function(res) {
+          if (res && res.success) {
+            appProjects = appProjects.filter(x => String(x.id) !== String(projectId));
+            populateProjectDropdowns();
+            refreshProjectsStateTable();
+          } else {
+            alert("Xatolik: " + (res && res.error ? res.error : "O‘chirilmadi"));
+            refreshProjectsStateTable();
+          }
+        }).deleteProject(projectId, true);
+      }).projectDeleteInfo(projectId);
     }
 
     function handleSetDefaultProject(projectId) {
@@ -5917,6 +6007,7 @@ function renderExistingWordsTable() {
       const isNow = isToday && it.start <= nowT && nowT < it.end;
       const now = isNow ? '<span class="rt-badge-now">Hozirgi vaqt</span>' : '';
       const time = `<div class="rt-time">${escHtml(it.start)}<span>${escHtml(it.end)}</span></div>`;
+      if (it.type === 'goal') return glDayItemHtml(name, it, d, canMark, isNow);
       if (it.type === 'lesson') {
         const hw = it.hw_status ? `<span class="rt-chip ${it.hw_status === 'Bajarildi' ? 'ok' : (it.hw_status === 'Bajarilmadi' ? 'bad' : 'warn')}">Uy vazifasi: ${escHtml(it.hw_status)}</span>` : '';
         return `<div class="rt-item rt-lesson ${isNow ? 'rt-now' : ''}">${time}<div class="rt-body"><div class="rt-title">🏫 ${escHtml(it.title)} ${now}</div><div class="rt-meta"><span class="rt-chip">${it.order_no}-dars (dars jadvali)</span>${hw}</div></div></div>`;
@@ -6063,6 +6154,261 @@ function renderExistingWordsTable() {
     }
 
     // ---------- farzand bo'limi ----------
+    // ==========================================
+    // MENING MAQSADLARIM (maqsadlar daraxti): kompyuterda daraxt, telefonda kartochkalar
+    // ==========================================
+    const GL = { where: '', owner: '', owners: [], data: null, sel: '', exp: {}, mode: (function() { try { return localStorage.getItem('tn_gl_mode') || 'auto'; } catch (e) { return 'auto'; } })(), req: 0, slots: null, effPrev: '' };
+    const GL_DAYS = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
+    const GL_WEIGHTS = { 1: '1 — oddiy', 2: '2 — o‘rtacha', 3: '3 — muhim', 4: '4 — juda muhim', 5: '5 — eng muhim' };
+    function glRootEl() { return document.getElementById('glRoot_' + GL.where); }
+    function glEff() { return GL.mode === 'auto' ? (window.innerWidth >= 900 ? 'tree' : 'cards') : GL.mode; }
+    function glMsg(t) { const el = glRootEl(); if (el) el.innerHTML = `<div class="gl-empty">${escHtml(t)}</div>`; }
+    function glErr(e) { return escHtml(e && e.message ? e.message : e); }
+    function glOpen(where) {
+      ['child', 'tutor', 'admin'].forEach(w => { if (w !== where) { const e = document.getElementById('glRoot_' + w); if (e) e.innerHTML = ''; } });
+      const prev = GL.where; GL.where = where;
+      if (where === 'child') {
+        const uid = (document.getElementById('childUserSelect') || {}).value || CHILD.userId || '';
+        if (GL.owner !== uid || prev !== where) { GL.owner = uid; GL.data = null; GL.sel = ''; GL.exp = {}; }
+        glLoad();
+        return;
+      }
+      glMsg('Yuklanmoqda…');
+      GS().withSuccessHandler(function(r) {
+        if (!r || !r.success) { glMsg((r && r.error) || 'Yuklanmadi'); return; }
+        GL.owners = r.owners;
+        if (prev !== where || !GL.owners.some(o => o.id === GL.owner)) { GL.owner = GL.owners[0].id; GL.data = null; GL.sel = ''; GL.exp = {}; }
+        glLoad();
+      }).withFailureHandler(function(e) { glMsg('Yuklab bo‘lmadi: ' + (e && e.message ? e.message : e)); }).getGoalOwners();
+    }
+    function glLoad() {
+      const my = ++GL.req;
+      if (!GL.owner) { glMsg('Foydalanuvchi tanlanmagan'); return; }
+      if (!GL.data) glMsg('Yuklanmoqda…');
+      GS().withSuccessHandler(function(r) {
+        if (my !== GL.req) return;
+        if (!r || !r.success) { glMsg((r && r.error) || 'Yuklanmadi'); return; }
+        GL.data = r;
+        if (GL.sel && !r.goals.some(g => g.id === GL.sel)) GL.sel = '';
+        glRender();
+      }).withFailureHandler(function(e) { if (my !== GL.req) return; if (!GL.data) glMsg('Yuklab bo‘lmadi: ' + (e && e.message ? e.message : e)); }).getGoals(GL.owner);
+    }
+    function glReload() { if (GL.where) glLoad(); }
+    function glOwnerChange(v) { GL.owner = v; GL.data = null; GL.sel = ''; GL.exp = {}; glLoad(); }
+    function glSetMode(m) { GL.mode = m; try { localStorage.setItem('tn_gl_mode', m); } catch (e) {} GL.sel = GL.sel; glRender(); }
+    function glBy() { const by = {}; ((GL.data || {}).goals || []).forEach(g => { by[g.id] = g; }); return by; }
+    function glKidsOf(id) { return ((GL.data || {}).goals || []).filter(g => (g.parent_id || '') === id); }
+    function glPct(p) { return (Math.round(p * 10) / 10).toString().replace('.0', ''); }
+    function glDmy(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; }
+    function glBar(p) { return `<div class="gl-bar"><i class="${p >= 100 ? 'done' : ''}" style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`; }
+    function glDot(g) { return g.pct >= 100 ? '✅' : (g.pct > 0 ? '🟡' : '⚪'); }
+    function glPath(id) { const by = glBy(), out = []; let g = by[id], n = 0; while (g && n++ < 12) { out.unshift(g); g = by[g.parent_id]; } return out; }
+    function glSlotTxt(s) { return `${s.days.map(d => GL_DAYS[d]).join(', ')} ${s.start}–${s.end}${s.kind === 'routine' ? ' (odat)' : ''}`; }
+
+    function glRender() {
+      const el = glRootEl(), d = GL.data; if (!el || !d) return;
+      const edit = d.access === 'edit', mode = glEff(); GL.effPrev = mode;
+      let h = '<div class="gl">';
+      h += '<div class="gl-top">';
+      if (GL.where !== 'child') h += `<select class="form-select form-select-sm gl-owner" onchange="glOwnerChange(this.value)">${GL.owners.map(o => `<option value="${escHtml(o.id)}" ${o.id === GL.owner ? 'selected' : ''}>${escHtml(o.name)}${o.access === 'view' ? '' : ''}</option>`).join('')}</select>`;
+      h += `<div class="gl-modes"><button type="button" class="${GL.mode === 'auto' ? 'on' : ''}" onclick="glSetMode('auto')" title="Ekranga qarab tanlanadi">Avto</button><button type="button" class="${GL.mode === 'tree' ? 'on' : ''}" onclick="glSetMode('tree')">🌳 Daraxt</button><button type="button" class="${GL.mode === 'cards' ? 'on' : ''}" onclick="glSetMode('cards')">🗂️ Kartochka</button></div>`;
+      if (edit) h += '<button type="button" class="btn btn-sm btn-primary ms-auto" onclick="glGoalForm(\'\',\'\')">＋ Yangi maqsad</button>';
+      else h += '<span class="rt-chip info ms-auto">👁 Ko‘rish va izoh yozish</span>';
+      h += '</div>';
+      h += glTodayHtml(d, edit);
+      if (!d.goals.length) {
+        h += `<div class="gl-empty">${edit ? 'Hali maqsad yo‘q. <b>＋ Yangi maqsad</b> tugmasini bosing. Masalan: “Dasturlash”, keyin uning ichida “C++”, “Python”.' : 'Bu foydalanuvchi hali maqsad yaratmagan.'}</div></div>`;
+        el.innerHTML = h; return;
+      }
+      if (mode === 'tree') {
+        h += `<div class="gl-split"><div class="gl-tree">${glTreeHtml()}</div><div class="gl-detail">${GL.sel ? glDetailHtml(GL.sel) : '<div class="gl-empty">Chapdan maqsadni tanlang</div>'}</div></div>`;
+      } else if (GL.sel) {
+        h += `<div class="gl-detail">${glDetailHtml(GL.sel)}</div>`;
+      } else {
+        h += '<div class="gl-cards">' + glKidsOf('').map(g => `<button type="button" class="gl-card" onclick="glSelect('${g.id}')"><div class="gl-card-ic">${escHtml(g.icon || '🎯')}</div><div class="gl-card-t">${escHtml(g.title)}</div><div class="gl-card-s">${g.kids ? g.kids + ' ta ichki maqsad' : 'Alohida maqsad'}</div>${glBar(g.pct)}<div class="gl-card-p">${glPct(g.pct)}%</div></button>`).join('') + '</div>';
+      }
+      h += '</div>';
+      el.innerHTML = h;
+    }
+    function glSelect(id) { GL.sel = id; if (id) { glPath(id).forEach(g => { GL.exp[g.id] = true; }); } glRender(); try { window.scrollTo(0, 0); } catch (e) {} }
+    function glToggle(id, ev) { if (ev) ev.stopPropagation(); GL.exp[id] = !GL.exp[id]; glRender(); }
+
+    function glTreeHtml() {
+      const walk = (pid, depth) => glKidsOf(pid).map(g => {
+        const open = !!GL.exp[g.id], has = g.kids > 0;
+        let r = `<div class="gl-row ${GL.sel === g.id ? 'sel' : ''}" style="padding-left:${8 + depth * 18}px" onclick="glSelect('${g.id}')">
+          <span class="gl-caret" onclick="glToggle('${g.id}', event)">${has ? (open ? '▾' : '▸') : ''}</span>
+          <span class="gl-ic">${depth === 0 ? escHtml(g.icon || '🎯') : glDot(g)}</span><span class="gl-rt">${escHtml(g.title)}</span>
+          ${g.weight > 1 ? `<span class="gl-w" title="Og‘irligi">×${g.weight}</span>` : ''}<span class="gl-rp">${glPct(g.pct)}%</span></div>${glBar(g.pct)}`;
+        if (has && open) r += walk(g.id, depth + 1);
+        return r;
+      }).join('');
+      return walk('', 0);
+    }
+
+    function glTodayHtml(d, edit) {
+      if (!d.today_items || !d.today_items.length) return '';
+      const ph = (id, v) => ['Bajarilmadi:0', 'Qisman:50', 'To‘liq:100'].map(x => { const [t, n] = x.split(':'); const on = String(v) === n;
+        return `<button type="button" class="gl-mk m${n} ${on ? 'on' : ''}" onclick="glMark('${id}', '${on ? '' : n}', '${d.today}')">${t}</button>`; }).join('');
+      return `<div class="gl-today"><div class="gl-today-h">🎯 Bugungi maqsad vaqtlari <span class="rt-chip">${d.today_items.filter(i => i.value !== '').length}/${d.today_items.length}</span></div>` +
+        d.today_items.slice().sort((a, b) => a.start < b.start ? -1 : 1).map(i => `<div class="gl-ti"><div class="gl-ti-time">${escHtml(i.start)}<span>${escHtml(i.end)}</span></div><div class="gl-ti-b">
+          <div class="gl-ti-t" onclick="glSelect('${i.id}')">${escHtml(i.path.join(' › '))}</div>
+          <div class="gl-ti-m">${i.target > 1 ? `Seans: ${glPct(i.sessions)}/${i.target} · ` : ''}${i.pct ? glPct(i.pct) + '%' : '0%'}${i.if_then ? ' · 🔁 ' + escHtml(i.if_then) : ''}</div>
+          <div class="gl-ti-a">${edit ? ph(i.id, i.value) : (i.value === '' ? '<span class="rt-chip">Kutilmoqda</span>' : `<span class="rt-chip ${i.value >= 100 ? 'ok' : (i.value >= 50 ? 'warn' : 'bad')}">${i.value >= 100 ? 'To‘liq' : (i.value >= 50 ? 'Qisman' : 'Bajarilmadi')}</span>`)}</div></div></div>`).join('') + '</div>';
+    }
+
+    function glDetailHtml(id) {
+      const by = glBy(), g = by[id], d = GL.data; if (!g) return '';
+      const edit = d.access === 'edit';
+      const path = glPath(id), kids = glKidsOf(id);
+      let h = `<div class="gl-crumb">${(GL.effPrev === 'cards' || g.parent_id) ? `<button type="button" class="btn btn-sm btn-outline" onclick="glSelect('${g.parent_id || ''}')">← ${g.parent_id ? escHtml((by[g.parent_id] || {}).title || 'Orqaga') : 'Hamma maqsadlar'}</button>` : ''}
+        <span class="gl-crumb-t">${path.map(p => escHtml(p.title)).join(' › ')}</span></div>`;
+      h += `<div class="gl-dh"><div class="gl-dtitle">${path.length === 1 ? escHtml(g.icon || '🎯') + ' ' : ''}${escHtml(g.title)}</div><div class="gl-dpct ${g.pct >= 100 ? 'done' : ''}">${glPct(g.pct)}%</div></div>${glBar(g.pct)}`;
+      let meta = `<span class="rt-chip">⚖️ Og‘irligi: ${g.weight}</span>`;
+      if (g.leaf) meta += `<span class="rt-chip info">Seans: ${glPct(g.sessions)} / ${g.target}</span>`;
+      if (g.done_manual) meta += '<span class="rt-chip ok">✔ Tugadi deb belgilangan</span>';
+      else if (g.pct >= 100) meta += '<span class="rt-chip ok">✅ Bajarildi</span>';
+      if (g.deadline) { const late = g.deadline < d.today && g.pct < 100; meta += `<span class="rt-chip ${late ? 'bad' : ''}">📅 ${glDmy(g.deadline)}${late ? ' (muddat o‘tgan)' : ''}</span>`; }
+      if (g.last) meta += `<span class="rt-chip">Oxirgi belgi: ${glDmy(g.last)}</span>`;
+      h += `<div class="gl-meta">${meta}</div>`;
+      if (g.note) h += `<div class="gl-note">${escHtml(g.note)}</div>`;
+      if (edit) {
+        h += '<div class="gl-acts">';
+        h += `<button type="button" class="btn btn-sm btn-outline" onclick="glGoalForm('${g.id}','')">✏️ Tahrirlash</button>`;
+        h += `<button type="button" class="btn btn-sm btn-outline" onclick="glGoalForm('', '${g.id}')">＋ Ichki maqsad</button>`;
+        if (g.leaf) h += `<button type="button" class="btn btn-sm btn-outline" onclick="glSlotForm('${g.id}')">🗓️ Kun tartibiga bog‘lash</button>`;
+        if (g.leaf) h += `<button type="button" class="btn btn-sm ${g.done_manual ? 'btn-outline' : 'btn-success'}" onclick="glDone('${g.id}', ${!g.done_manual})">${g.done_manual ? '↩ Tugadi belgisini olish' : '✔ Maqsad tugadi'}</button>`;
+        h += `<button type="button" class="btn btn-sm btn-outline-danger" onclick="glDelete('${g.id}')">🗑️ O‘chirish</button></div>`;
+      }
+      if (kids.length) {
+        h += '<div class="gl-sec">Ichki maqsadlar</div><div class="gl-kids">' + kids.map(k => `<div class="gl-kid" onclick="glSelect('${k.id}')"><span class="gl-ic">${glDot(k)}</span><div class="gl-kid-b"><div class="gl-kid-t">${escHtml(k.title)} ${k.weight > 1 ? `<span class="gl-w">×${k.weight}</span>` : ''}</div>${glBar(k.pct)}<div class="gl-kid-s">${k.kids ? k.kids + ' ta ichki maqsad' : (k.slots.length ? '🗓️ ' + k.slots.map(glSlotTxt).join('; ') : 'Vaqt biriktirilmagan')}</div></div><div class="gl-rp">${glPct(k.pct)}%</div></div>`).join('') + '</div>';
+      } else {
+        h += '<div class="gl-sec">Kun tartibidagi vaqtlari</div>';
+        h += g.slots.length ? g.slots.map(s => `<div class="gl-slot">🗓️ <b>${glSlotTxt(s)}</b>${s.if_then ? `<div class="small text-muted">🔁 Agar–unda: ${escHtml(s.if_then)}</div>` : ''}</div>`).join('') : `<div class="gl-hint">Vaqt biriktirilmagan.${edit ? ' “🗓️ Kun tartibiga bog‘lash” orqali kun va soatni belgilang: u Kun tartibida chiqadi.' : ''}</div>`;
+        if (edit) {
+          const tv = (d.today_items.filter(i => i.id === g.id)[0] || {}).value;
+          h += `<div class="gl-sec">Bugun shu maqsad ustida ishladim</div><div class="gl-ti-a">${[['Bajarilmadi', 0], ['Qisman', 50], ['To‘liq', 100]].map(x => `<button type="button" class="gl-mk m${x[1]}" onclick="glMark('${g.id}', '${x[1]}', '${d.today}')">${x[0]}</button>`).join('')}</div>
+            <div class="gl-hint">To‘liq = 1 seans, Qisman = yarim seans.${g.target > 1 ? ' Bu maqsad ' + g.target + ' seansda tugaydi.' : ''}</div>`;
+        }
+      }
+      const cm = (d.comments[g.id] || []);
+      h += '<div class="gl-sec">💬 Izohlar</div>';
+      h += cm.length ? cm.map(c => `<div class="gl-cm"><b>${c.role === 'admin' ? 'Admin' : 'Tutor'}</b> <span class="text-muted small">${escHtml(c.at)}</span>${d.role ? ` <button type="button" class="gl-x" title="O‘chirish" onclick="glDelComment('${c.id}')">✕</button>` : ''}<div>${escHtml(c.text)}</div></div>`).join('') : '<div class="gl-hint">Hozircha izoh yo‘q.</div>';
+      if (d.role && !(GL.owner === 'admin' || GL.owner === 'tutor')) h += `<div class="gl-cmform"><input type="text" id="glCmText" class="form-control form-control-sm" maxlength="400" placeholder="Izoh yoki maslahat yozing…" onkeydown="if(event.key==='Enter')glAddComment('${g.id}')"><button type="button" class="btn btn-sm btn-primary" onclick="glAddComment('${g.id}')">Yuborish</button></div>`;
+      return h;
+    }
+
+    // ---------- yozuvlar ----------
+    function glCall(name, args, after) {
+      const r = GS().withFailureHandler(function(e) { alert('Xatolik: ' + (e && e.message ? e.message : e)); glReload(); })
+        .withSuccessHandler(function(res) { if (res && res.success === false) alert('❌ ' + (res.error || 'Saqlanmadi')); if (after) after(res); glReload(); });
+      r[name].apply(r, args);
+    }
+    function glMark(goalId, value, date) { glCall('markGoalSession', [GL.owner, goalId, date, value, ''], null); }
+    function glDone(id, done) { glCall('setGoalDone', [GL.owner, id, done], null); }
+    function glAddComment(id) {
+      const inp = document.getElementById('glCmText'), t = inp ? inp.value.trim() : '';
+      if (!t) { if (inp) inp.focus(); return; }
+      glCall('addGoalComment', [GL.owner, id, t], null);
+    }
+    function glDelComment(cid) { if (confirm('Izohni o‘chirasizmi?')) glCall('deleteGoalComment', [GL.owner, cid], null); }
+    function glDelete(id) {
+      const by = glBy(), g = by[id]; if (!g) return;
+      const n = ((GL.data || {}).goals || []).filter(x => { let y = x, k = 0; while (y && k++ < 12) { if (y.id === id) return true; y = by[y.parent_id]; } return false; }).length - 1;
+      if (!confirm(`“${g.title}” maqsadi o‘chiriladi${n > 0 ? ` (ichidagi ${n} ta maqsad bilan birga)` : ''}.\n\nBelgilar va izohlar ham o‘chadi. Qaytarib bo‘lmaydi. Davom etasizmi?`)) return;
+      const parent = g.parent_id || '';
+      glCall('deleteGoal', [GL.owner, id], function(res) { if (res && res.success) GL.sel = parent; });
+    }
+
+    // ---------- oynalar ----------
+    function glModal(html) {
+      let ov = document.getElementById('glOv');
+      if (!ov) { ov = document.createElement('div'); ov.id = 'glOv'; ov.className = 'gl-ov'; document.body.appendChild(ov); ov.addEventListener('mousedown', e => { if (e.target === ov) glClose(); }); }
+      ov.innerHTML = `<div class="gl-md">${html}</div>`;
+    }
+    function glClose() { const ov = document.getElementById('glOv'); if (ov) ov.remove(); GL.slots = null; }
+    function glGoalForm(id, parentId) {
+      const by = glBy(), cur = id ? by[id] : null, g = cur || { title: '', icon: '', weight: 1, target: 1, deadline: '', note: '', parent_id: parentId || '' };
+      const inSub = x => { let y = x, k = 0; while (y && k++ < 12) { if (y.id === id) return true; y = by[y.parent_id]; } return false; };
+      const opts = []; const walk = (pid, depth) => glKidsOf(pid).forEach(k => { if (!(id && inSub(k))) opts.push(`<option value="${k.id}" ${k.id === g.parent_id ? 'selected' : ''}>${'— '.repeat(depth)}${escHtml(k.title)}</option>`); if (!(id && inSub(k))) walk(k.id, depth + 1); });
+      walk('', 0);
+      glModal(`<h5 class="mb-3">${cur ? '✏️ Maqsadni tahrirlash' : '🎯 Yangi maqsad'}</h5>
+        <label class="form-label small fw-bold">Nomi</label><input type="text" id="glfT" class="form-control mb-2" maxlength="80" value="${escHtml(g.title)}" placeholder="Masalan: C++">
+        <div class="row g-2 mb-2"><div class="col-8"><label class="form-label small fw-bold">Yuqori maqsad</label><select id="glfP" class="form-select"><option value="">— (asosiy maqsad)</option>${opts.join('')}</select></div>
+        <div class="col-4"><label class="form-label small fw-bold">Belgi</label><input type="text" id="glfI" class="form-control" maxlength="4" value="${escHtml(g.icon)}" placeholder="💻"></div></div>
+        <div class="row g-2 mb-2"><div class="col-6"><label class="form-label small fw-bold">Og‘irligi</label><select id="glfW" class="form-select">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${n === g.weight ? 'selected' : ''}>${GL_WEIGHTS[n]}</option>`).join('')}</select></div>
+        <div class="col-6"><label class="form-label small fw-bold">Kerakli seanslar</label><input type="number" id="glfS" class="form-control" min="1" max="60" value="${g.target}"></div></div>
+        <div class="gl-hint mb-2">Og‘irlik: yuqori maqsad foizini hisoblashda bu maqsad qancha hissa qo‘shishi. Kerakli seanslar: maqsad necha mashg‘ulotda (necha kunda) tugaydi. Faqat ichki maqsadi yo‘q maqsadga ta’sir qiladi.</div>
+        <label class="form-label small fw-bold">Muddat (ixtiyoriy)</label><input type="date" id="glfD" class="form-control mb-2" value="${escHtml(g.deadline)}">
+        <label class="form-label small fw-bold">Izoh (ixtiyoriy)</label><textarea id="glfN" class="form-control mb-3" rows="2" maxlength="300">${escHtml(g.note)}</textarea>
+        <div class="d-flex gap-2 justify-content-end"><button type="button" class="btn btn-outline" onclick="glClose()">Bekor qilish</button><button type="button" class="btn btn-primary" onclick="glGoalSave('${id}')">💾 Saqlash</button></div>`);
+      setTimeout(() => { const t = document.getElementById('glfT'); if (t) t.focus(); }, 50);
+    }
+    function glGoalSave(id) {
+      const v = k => (document.getElementById(k) || {}).value || '';
+      const g = { id: id, title: v('glfT'), parent_id: v('glfP'), icon: v('glfI'), weight: +v('glfW') || 1, target: +v('glfS') || 1, deadline: v('glfD'), note: v('glfN') };
+      if (!g.title.trim()) { alert('Maqsad nomini kiriting'); return; }
+      GS().withFailureHandler(function(e) { alert('Xatolik: ' + (e && e.message ? e.message : e)); })
+        .withSuccessHandler(function(res) {
+          if (!res || res.success === false) { alert('❌ ' + ((res && res.error) || 'Saqlanmadi')); return; }
+          if (res.dropped_slots) alert('ℹ️ Yuqori maqsadga biriktirilgan vaqt olib tashlandi: endi u faqat ichki maqsadlarning o‘rtachasi.');
+          glClose();
+          if (g.parent_id) GL.exp[g.parent_id] = true;
+          if (!id) GL.sel = res.id;
+          glReload();
+        }).saveGoal(GL.owner, g);
+    }
+    function glSlotForm(id) {
+      const g = glBy()[id]; if (!g) return;
+      GL.slots = { id: id, rows: g.slots.length ? g.slots.map(s => ({ days: s.days.slice(), start: s.start, end: s.end, kind: s.kind, ifThen: s.if_then })) : [{ days: [], start: '19:00', end: '19:45', kind: 'focus', ifThen: '' }] };
+      glSlotDraw();
+    }
+    function glSlotDraw() {
+      const S = GL.slots; if (!S) return;
+      const g = glBy()[S.id];
+      glModal(`<h5 class="mb-1">🗓️ Kun tartibiga bog‘lash</h5><div class="small text-muted mb-3">${escHtml(glPath(S.id).map(p => p.title).join(' › '))}</div>` +
+        S.rows.map((r, i) => `<div class="gl-sl"><div class="gl-days">${GL_DAYS.map((n, di) => `<button type="button" class="${r.days.indexOf(di) > -1 ? 'on' : ''}" onclick="glSlotDay(${i},${di})">${n}</button>`).join('')}</div>
+          <div class="d-flex gap-2 align-items-center my-2"><input type="time" class="form-control form-control-sm" value="${escHtml(r.start)}" oninput="GL.slots.rows[${i}].start=this.value"><span>–</span><input type="time" class="form-control form-control-sm" value="${escHtml(r.end)}" oninput="GL.slots.rows[${i}].end=this.value">
+          <select class="form-select form-select-sm" onchange="GL.slots.rows[${i}].kind=this.value"><option value="focus" ${r.kind === 'focus' ? 'selected' : ''}>Fokus</option><option value="routine" ${r.kind === 'routine' ? 'selected' : ''}>Odat</option></select>
+          <button type="button" class="gl-x" title="Olib tashlash" onclick="glSlotDel(${i})">✕</button></div>
+          <input type="text" class="form-control form-control-sm" maxlength="140" placeholder="Agar–unda (ixtiyoriy): Agar charchasam, 10 daqiqa yurib kelaman" value="${escHtml(r.ifThen)}" oninput="GL.slots.rows[${i}].ifThen=this.value"></div>`).join('') +
+        `<button type="button" class="btn btn-sm btn-outline mb-3" onclick="glSlotAdd()">＋ Yana vaqt qo‘shish</button>
+        <div class="gl-hint mb-3">Belgilangan kunlarda bu maqsad “Kun tartibi”da shu soatda chiqadi. Bajarilgach “To‘liq” yoki “Qisman” belgilanadi${g && g.target > 1 ? ` (bu maqsad ${g.target} seansda tugaydi)` : ''}.</div>
+        <div class="d-flex gap-2 justify-content-end"><button type="button" class="btn btn-outline" onclick="glClose()">Bekor qilish</button><button type="button" class="btn btn-primary" onclick="glSlotSave()">💾 Saqlash</button></div>`);
+    }
+    function glSlotDay(i, d) { const r = GL.slots.rows[i], k = r.days.indexOf(d); if (k > -1) r.days.splice(k, 1); else r.days.push(d); r.days.sort(); glSlotDraw(); }
+    function glSlotAdd() { GL.slots.rows.push({ days: [], start: '19:00', end: '19:45', kind: 'focus', ifThen: '' }); glSlotDraw(); }
+    function glSlotDel(i) { GL.slots.rows.splice(i, 1); glSlotDraw(); }
+    function glSlotSave() {
+      const S = GL.slots; if (!S) return;
+      GS().withFailureHandler(function(e) { alert('Xatolik: ' + (e && e.message ? e.message : e)); })
+        .withSuccessHandler(function(res) {
+          if (!res || res.success === false) { alert('❌ ' + ((res && res.error) || 'Saqlanmadi')); return; }
+          if (res.overlaps_routine && res.overlaps_routine.length) alert('ℹ️ Saqlandi. Diqqat: Kun tartibidagi quyidagi bloklar bilan vaqti kesishadi:\n• ' + res.overlaps_routine.join('\n• '));
+          glClose(); glReload();
+        }).saveGoalSlots(GL.owner, S.id, S.rows);
+    }
+
+    // ---------- Kun tartibi ro'yxatidagi maqsad bloki ----------
+    function glDayItemHtml(name, it, d, canMark, isNow) {
+      const staff = name !== 'child', now = isNow ? '<span class="rt-badge-now">Hozirgi vaqt</span>' : '';
+      const v = it.value, lab = v === '' ? '' : (v >= 100 ? 'To‘liq' : (v >= 50 ? 'Qisman' : 'Bajarilmadi'));
+      const cls = v === '' ? '' : (v >= 100 ? 'rt-done' : (v >= 50 ? 'rt-excused' : 'rt-missed'));
+      let meta = `<span class="rt-chip info">🎯 Maqsad</span><span class="rt-chip">${it.target > 1 ? 'Seans ' + glPct(it.sessions) + '/' + it.target + ' · ' : ''}${glPct(it.pct)}%</span>`;
+      if (lab) meta += `<span class="rt-chip ${v >= 100 ? 'ok' : (v >= 50 ? 'warn' : 'bad')}">${lab}</span>`;
+      let extra = it.if_then ? `<div class="rt-ifthen">🔁 <b>Agar–unda:</b> ${escHtml(it.if_then)}</div>` : '';
+      let act = '';
+      if (canMark && !staff) act = [['Bajarilmadi', 0], ['Qisman', 50], ['To‘liq', 100]].map(x => { const on = String(v) === String(x[1]); return `<button type="button" class="gl-mk m${x[1]} ${on ? 'on' : ''}" onclick="glDayMark('${name}','${it.id}','${on ? '' : x[1]}')">${x[0]}</button>`; }).join('');
+      return `<div class="rt-item rt-z-${rtZoneOf(it.start)} ${cls} ${isNow ? 'rt-now' : ''}"><div class="rt-time">${escHtml(it.start)}<span>${escHtml(it.end)}</span></div><div class="rt-body"><div class="rt-title">🎯 ${escHtml(it.path.join(' › '))} ${now}</div><div class="rt-meta">${meta}</div>${extra}${act ? '<div class="rt-actions">' + act + '</div>' : ''}</div></div>`;
+    }
+    function glDayMark(name, goalId, value) {
+      const c = rtCtx(name);
+      GS().withFailureHandler(function(e) { alert('Xatolik: ' + (e && e.message ? e.message : e)); rtAfterChange(name); })
+        .withSuccessHandler(function(res) { if (res && res.success === false) alert('❌ ' + (res.error || 'Saqlanmadi')); rtAfterChange(name); })
+        .markGoalSession(c.userId, goalId, c.date, value, '');
+    }
+    (function() { let t = null; window.addEventListener('resize', function() { clearTimeout(t); t = setTimeout(function() { if (GL.where && GL.data && GL.mode === 'auto' && glEff() !== GL.effPrev && glRootEl() && glRootEl().innerHTML) glRender(); }, 200); }); })();
+
     function rtOpenChild() {
       rtChildPane('day');
       const uid = (document.getElementById('childUserSelect') || {}).value || '';
@@ -6486,6 +6832,7 @@ function renderExistingWordsTable() {
       try {
         if (!(CHILD.userId || activeRole === 'child')) return;
         if (NAV.cur === 'schedule' && typeof loadChildSchedule === 'function') loadChildSchedule();
+        if (NAV.cur === 'goals' && typeof glReload === 'function') glReload();
         if (NAV.cur === 'routine') {
           if (typeof rtLoad === 'function') rtLoad('child', true);
           const c = rtpCtx('child');
@@ -6507,6 +6854,7 @@ function renderExistingWordsTable() {
         add('routine', function() { rtChildPane('plan'); });
         add('routine', function() { rtChildPane('day'); });
         steps.push(function() { GS().withFailureHandler(function() {}).withSuccessHandler(function() {}).getRoutineDay(u, tom); });
+        steps.push(function() { GS().withFailureHandler(function() {}).withSuccessHandler(function() {}).getGoals(u); });
         add('schedule', function() { setChildCurrentWeek(); });
         add('wallet', function() { loadChildWalletView(true); });
         add('stats', function() { loadChildStats(); });
