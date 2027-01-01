@@ -4925,13 +4925,14 @@ function renderExistingWordsTable() {
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
           ${card('#dcfce7', '#166534', 'Balli 0 dan yuqori so‘zlar', `${st.positiveCount || 0} ta`)}
           ${card('#f1f5f9', '#334155', 'Balli 0 bo‘lgan so‘zlar', `${st.zeroCount || 0} ta`)}
+          ${card('#ede9fe', '#5b21b6', 'Takrorlanadigan so‘zlar manbasi', `${st.dueCount || 0} ta`)}
           ${card('#fee2e2', '#991b1b', 'Balli 0 dan kichik so‘zlar', `${(st.negativeCount != null ? st.negativeCount : (st.troubledWords || []).length)} ta`)}
         </div>
         <table class="data-table" style="margin-bottom:14px;">
-          <thead><tr><th>So‘zlar</th><th>Mashq qilingan</th><th>O‘rtacha ball</th><th>To‘g‘ri</th><th>Noto‘g‘ri</th></tr></thead>
+          <thead><tr><th>So‘zlar</th><th>Mashq qilingan</th><th>O‘rtacha ball</th><th>To‘g‘ri</th><th>Noto‘g‘ri</th><th>Takrorlash manbasida</th></tr></thead>
           <tbody>
-            <tr><td><b>Yangi</b></td><td>${bs.yangi.practiced || 0}</td><td>${bs.yangi.avgScore || 0}</td><td>${bs.yangi.correct || 0}</td><td>${bs.yangi.wrong || 0}</td></tr>
-            <tr><td><b>Eski</b></td><td>${bs.eski.practiced || 0}</td><td>${bs.eski.avgScore || 0}</td><td>${bs.eski.correct || 0}</td><td>${bs.eski.wrong || 0}</td></tr>
+            <tr><td><b>Yangi</b></td><td>${bs.yangi.practiced || 0}</td><td>${bs.yangi.avgScore || 0}</td><td>${bs.yangi.correct || 0}</td><td>${bs.yangi.wrong || 0}</td><td>${(st.dueByStatus || {}).yangi || 0}</td></tr>
+            <tr><td><b>Eski</b></td><td>${bs.eski.practiced || 0}</td><td>${bs.eski.avgScore || 0}</td><td>${bs.eski.correct || 0}</td><td>${bs.eski.wrong || 0}</td><td>${(st.dueByStatus || {}).eski || 0}</td></tr>
           </tbody>
         </table>`;
 
